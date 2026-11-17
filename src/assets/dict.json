@@ -53021,5 +53021,21 @@
       "emkjöitae",
       "emkjöimurtae"
     ]
+  },
+  {
+    "literal": "eei",
+    "wordType": "Affix",
+    "definitions": [
+      "quality of, value, -ity"
+    ],
+    "syllables": [
+      1
+    ],
+    "ipa": "ɜʔɜ͜ɪ",
+    "examples": [
+      ["feeei", "verity (truth value)"],
+      ["", ""]
+    ],
+    "flexations": []
   }
 ]

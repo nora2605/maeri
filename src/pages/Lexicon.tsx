@@ -1,7 +1,7 @@
 import { Component, createMemo, createSignal, For, Show, createEffect } from "solid-js";
 import { DictionaryEntry, IdxToLit, WORD_TYPES, WordType, idFromEntry, toLumaha } from "../lib/words";
 import entries from "../assets/dict.json";
-import { Meta, Title } from "@solidjs/meta";
+import { Meta } from "@solidjs/meta";
 
 const PAGE_SIZE = 50;
 
@@ -50,6 +50,15 @@ const Lexicon: Component = () => {
     }
     return a;
   }
+  
+  function max(iter: number[]) {
+    if (iter.length === 0) return 0;
+    let a = iter[0];
+    for (let i = 1; i < iter.length; i++) {
+      a = a > iter[i] ? a : iter[i];
+    }
+    return a;
+  }
 
   createEffect(() => {
     return query();
@@ -75,19 +84,23 @@ const Lexicon: Component = () => {
       .replace(/uy/g, "ü");
     let wtf = wordTypeFilter();
     let acc: {entry: DictionaryEntry, similarity: number, highlight: string}[] = [];
-    if (eq === "") return sortedEntries.map(e => ({ entry: e, similarity: 1, highlight: "" }));
+    if (eq === "") return (
+      wtf !== "All" ?
+        sortedEntries.filter(e => e.wordType === wtf) :
+        sortedEntries
+      ).map(e => ({ entry: e, similarity: 1, highlight: "" }));
     sortedEntries.forEach(e => {
       if (wtf !== "All" && e.wordType !== wtf) return;
       let similarity = 0;
       let highlight = "";
       let lq = e.literal.indexOf(q);
-      if (lq >= 0) similarity = 1.0 / (lq + 1);
+      if (lq >= 0) similarity = 1.0 / (2*lq + 1);
       else {
         let hs = 0;
         e.flexations.forEach(f => {
           let fq = f.indexOf(q);
           if (fq < 0) return;
-          let fhs = 0.8 / (fq + 1);
+          let fhs = 0.8 / (2*fq + 1);
           if (fhs > hs) { 
             highlight = f;
             hs = fhs;
@@ -95,7 +108,10 @@ const Lexicon: Component = () => {
         });
         similarity = hs;
       }
-      e.definitions.forEach(d => similarity += (d.includes(eq) ? any(d.split(", "), df => df.startsWith(eq)) ? 1 : 0.4 : 0));
+      if (similarity == 0)
+        similarity += max(e.definitions.map(d =>
+          d.toLowerCase().includes(eq) ? any(d.toLowerCase().split(", "), df => df.startsWith(eq)) ? 0.9 : 0.4 : 0
+        ));
       if (similarity > 0)
         acc.push({ entry: e, similarity, highlight });
     });
@@ -114,7 +130,6 @@ const Lexicon: Component = () => {
     <div>
       <Meta name="og:title" content="Maeri" />
       <Meta name="og:description" content="Lexicon of the Getriš Language" />
-      <Title>Maeri</Title>
       <div class="flex flex-row items-center">
         <label class="input w-full sm:w-max m-1">
           <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

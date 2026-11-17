@@ -53037,5 +53037,27 @@
       ["", ""]
     ],
     "flexations": []
+  },
+  {
+    "literal": "ži",
+    "wordType": "Affix",
+    "definitions": [
+      "question suffix"
+    ],
+    "syllables": [],
+    "ipa": "ʒi",
+    "examples": [],
+    "flexations": []
+  },
+  {
+    "literal": "fe",
+    "wordType": "Affix",
+    "definitions": [
+      "passivity suffix"
+    ],
+    "syllables": [],
+    "ipa": "fɜ",
+    "examples": [],
+    "flexations": []
   }
 ]

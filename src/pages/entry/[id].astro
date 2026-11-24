@@ -1,0 +1,54 @@
+---
+export const prerender = false;
+
+import Layout from "../../layouts/Layout.astro";
+import Listen from "../../components/Listen.astro";
+
+import entries from "../../assets/dict.json";
+import { DictionaryEntry, idFromEntry, IdxToLit, toLumaha } from "../../lib/words";
+import { getWTClass } from "../../components/Lexicon";
+import ComparisonTable from "../../components/tables/ComparisonTable.astro";
+import ConjugationTable from "../../components/tables/ConjugationTable.astro";
+import DeclensionTable from "../../components/tables/DeclensionTable.astro";
+
+let { id } = Astro.params;
+if (!id) id = "";
+
+const entry = entries.find(e=>idFromEntry(e as DictionaryEntry)===decodeURI(id)) as DictionaryEntry | undefined;
+---
+{entry && <Layout title={`Maeri: ${entry.literal}`}>
+  <div class="flex flex-row justify-center">
+    <div class={`border rounded-box w-full sm:w-2/3 p-2 ${getWTClass(entry.wordType)}`}>
+      <div class="grid grid-cols-3 sm:flex sm:flex-row sm:justify-start items-baseline sm:space-x-3 *:whitespace-nowrap">
+        <h2 class="text-base sm:text-xl text-neutral">{entry.literal}</h2>
+        <p class="text-xs text-neutral-600 sm:text-base">{IdxToLit(entry.literal, entry.syllables)}</p>
+        <p class="text-xs text-neutral-600 sm:text-base place-self-end sm:place-self-auto">/{entry.ipa}/ <Listen sound={`word/${entry.literal}`} /></p>
+        <p class="text-xs text-neutral-600 sm:text-base font-lumaha">{toLumaha(entry.literal)}</p>
+        <p class="text-xs text-neutral-600 sm:text-base col-span-2 sm:grow text-right">{entry.wordType}</p>
+      </div>
+      <label class="label">Definitions</label>
+      <ol class="list">
+        {entry.definitions.map((d, i) => <li class="list-row p-2"><span class="tabular-nums">{i+1}.</span>{d}</li>)}
+      </ol>
+      {entry.examples.length > 0 && <><label class="label">Examples</label>
+        <table class="table w-max">
+          {entry.examples.map(e => <tr class="">
+            <td class="text-base align-baseline">{e[0]}</td><td class="text-neutral-600 align-baseline">{e[1]}</td>
+          </tr>)}
+        </table>
+      </>}
+      {
+        entry.wordType==="Noun" || entry.wordType==="Pronoun" ? <DeclensionTable flexations={entry.flexations} /> :
+        entry.wordType==="Verb" ? <ConjugationTable flexations={entry.flexations} /> :
+        entry.wordType === "Adjective" ? <ComparisonTable flexations={entry.flexations} /> :
+        <></>
+      }
+    </div>
+  </div>
+</Layout>}
+{!entry && <Layout title="Maeri: 404">
+  <div class="flex flex-col justify-center items-center w-full h-full">
+    <h1 class="text-3xl mb-4">Nothing here</h1>
+    <a href="/" class="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl">Back Home</a>
+  </div>
+</Layout>}

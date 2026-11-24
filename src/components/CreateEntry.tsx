@@ -1,9 +1,9 @@
 import { Component, createEffect, Repeat, For, SourceAccessor } from "solid-js";
-import { DictionaryEntry, generateDictionaryEntry, idFromEntry, IdxToLit, LitToIdx, WORD_TYPES, type WordType } from "../../lib/words";
+import { DictionaryEntry, generateDictionaryEntry, idFromEntry, IdxToLit, LitToIdx, WORD_TYPES, type WordType } from "../lib/words";
 import { createSignal } from "solid-js";
-import { getWTClass } from "../Lexicon";
+import { getWTClass } from "./Lexicon";
 import { dynamic } from "@solidjs/web";
-import entries from "../../assets/dict.json";
+import entries from "../assets/dict.json";
 
 const TableInput: Component<{getter: SourceAccessor<string[]>, index: number}> = (props) => {
   return <input type="text" class="input input-sm" value={props.getter()[props.index]} onInput={e=>props.getter()[props.index]=e.target.value} />

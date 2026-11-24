@@ -1,0 +1,23 @@
+---
+const { flexations } = Astro.props;
+---
+<table class="table table-sm w-max">
+    <tbody>
+    <tr>
+        <th>Positive</th>
+        <td>{flexations[0]}</td>
+    </tr>
+    <tr>
+        <th>Comparative</th>
+        <td>{flexations[1]}</td>
+    </tr>
+    <tr>
+        <th>Superlative</th>
+        <td>{flexations[2]}</td>
+    </tr>
+    <tr>
+        <th>Negative</th>
+        <td>{flexations[3]}</td>
+    </tr>
+    </tbody>
+</table>

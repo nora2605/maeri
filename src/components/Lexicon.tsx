@@ -1,7 +1,6 @@
 import { Component, createMemo, createSignal, For, Show, createEffect } from "solid-js";
 import { DictionaryEntry, IdxToLit, WORD_TYPES, WordType, idFromEntry, toLumaha } from "../lib/words";
 import entries from "../assets/dict.json";
-import { Meta } from "@solidjs/meta";
 
 const PAGE_SIZE = 50;
 
@@ -128,8 +127,7 @@ const Lexicon: Component = () => {
 
   return (
     <div>
-      <Meta name="og:title" content="Maeri" />
-      <Meta name="og:description" content="Lexicon of the Getriš Language" />
+
       <div class="flex flex-row items-center">
         <label class="input w-full sm:w-max m-1">
           <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

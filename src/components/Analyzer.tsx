@@ -1,4 +1,3 @@
-import { Meta, Title } from "@solidjs/meta";
 import { Component, createSignal, For, Show } from "solid-js";
 import { analyzeSentence, nameFlexation } from "../lib/analyzer";
 import { DictionaryEntry, idFromEntry } from "../lib/words";
@@ -6,7 +5,6 @@ import { getWTClass } from "./Lexicon";
 
 const WordCard = (props: { w: { entry: DictionaryEntry, flexation: number|undefined }|undefined }) => {
   const w = props.w;
-
   return (
     <div>
       <a class="w-full" href={w?`/entry/${idFromEntry(w!.entry)}`:""}>
@@ -36,9 +34,6 @@ const Analyzer: Component = () => {
 
   return (
     <div class="flex flex-col items-center gap-2 w-full">
-      <Title>Maeri: Analyzer</Title>
-      <Meta name="og:title" content="Maeri: Analyzer" />
-      <Meta name="og:description" content="Find meaning..." />
       <h1 class="text-2xl sm:text-3xl">Analyzer</h1>
       <p class="text-sm text-center opacity-70">It just looks up more word forms at once and resolves affixes... no correctness guarantee, syntax knowledge required.</p>
       <div class="rounded-box border p-3 flex flex-col gap-2 md:w-3xl">

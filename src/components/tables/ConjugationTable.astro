@@ -1,0 +1,43 @@
+---
+const { flexations } = Astro.props;
+---
+<table class="table table-sm w-max">
+    <thead><tr><th></th><th>Indicative</th><th>Hypothetive</th><th>Imperative</th></tr></thead>
+    <tbody>
+    <tr><th>Post-Future</th>
+        <td>{flexations[0]}</td>
+        <td>{flexations[1]}</td>
+        <td></td>
+    </tr>
+    <tr><th>Future</th>
+        <td>{flexations[2]}</td>
+        <td>{flexations[3]}</td>
+        <td>{flexations[4]}</td>
+    </tr>
+    <tr><th>Pre-Future</th>
+        <td>{flexations[5]}</td>
+        <td>{flexations[6]}</td>
+        <td></td>
+    </tr>
+    <tr><th>Present</th>
+        <td>{flexations[7]}</td>
+        <td>{flexations[8]}</td>
+        <td>{flexations[9]}</td>
+    </tr>
+    <tr><th>Post-Past</th>
+        <td>{flexations[10]}</td>
+        <td>{flexations[11]}</td>
+        <td></td>
+    </tr>
+    <tr><th>Past</th>
+        <td>{flexations[12]}</td>
+        <td>{flexations[13]}</td>
+        <td>{flexations[14]}</td>
+    </tr>
+    <tr><th>Pre-Past</th>
+        <td>{flexations[15]}</td>
+        <td>{flexations[16]}</td>
+        <td></td>
+    </tr>
+    </tbody>
+</table>

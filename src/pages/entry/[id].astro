@@ -16,7 +16,7 @@ if (!id) id = "";
 
 const entry = entries.find(e=>idFromEntry(e as DictionaryEntry)===decodeURI(id)) as DictionaryEntry | undefined;
 ---
-{entry && <Layout title={`Maeri: ${entry.literal}`}>
+{entry && <Layout title={`Maeri: ${entry.literal}`} desc={`Lexicon Entry for "${entry.literal}" (/${entry.ipa}/) meaning:\n${entry.definitions.join("\n")}`}>
   <div class="flex flex-row justify-center">
     <div class={`border rounded-box w-full sm:w-2/3 p-2 ${getWTClass(entry.wordType)}`}>
       <div class="grid grid-cols-3 sm:flex sm:flex-row sm:justify-start items-baseline sm:space-x-3 *:whitespace-nowrap">

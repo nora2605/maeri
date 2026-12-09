@@ -8,7 +8,7 @@ const EntryCompact: Component<{ entry: DictionaryEntry, highlight: string }> = (
   const { literal, ipa, wordType, syllables, definitions, flexations } = props.entry;
   return (
     <div>
-      <a class="w-full sm:w-auto" href={`entry/${idFromEntry(props.entry)}`}>
+      <a class="w-full sm:w-auto" href={`/entry/${idFromEntry(props.entry)}`}>
         <div class={`border rounded-box w-full p-2 ${getWTClass(wordType)}`}>
           <div class="grid grid-cols-3 sm:flex sm:flex-row sm:justify-start items-baseline sm:space-x-3 *:whitespace-nowrap">
             <h2 class="text-base sm:text-xl text-neutral">{literal}</h2>

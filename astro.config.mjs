@@ -16,11 +16,16 @@ export default defineConfig({
     server: {
       watch: {
         ignored: [".wrangler"]
+      },
+      proxy: {
+        '/api': {
+          target: 'http://localhost:3001',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api/, '')
+        }
       }
     }
   },
   site: "https://maeri.nojufe.de",
-  redirects: {
-    "/api": "http://localhost:3001"
-  }
+  output: 'server'
 });
